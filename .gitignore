@@ -27,6 +27,9 @@ yarn-error.log*
 .vscode/
 *.swp
 
+# TypeScript build info
+*.tsbuildinfo
+
 # coverage
 coverage/
 
