@@ -1,126 +1,185 @@
-import { Check, Sparkles } from "lucide-react";
-import { cn } from "@/lib/utils";
+/**
+ * Pricing — replaces the 3-card layout with "Most popular" badge. Just a
+ * calm table. The middle column is emphasized only by being mid-priced, not
+ * by a sticker.
+ */
 
-const PLANS = [
+const ROWS: Array<{
+  label: string;
+  free: React.ReactNode;
+  pro: React.ReactNode;
+  business: React.ReactNode;
+}> = [
   {
-    name: "Free",
-    price: "₹0",
-    period: "/ forever",
-    description: "Try LawSimple before you trust it.",
-    features: [
-      "1 notice / month",
-      "Plain-language explanation",
-      "All 10+ Indian languages",
-      "Watermarked PDF reply preview"
-    ],
-    cta: "Start free",
-    highlight: false
+    label: "Price",
+    free: <span className="font-serif text-[32px]">₹0</span>,
+    pro: (
+      <>
+        <span className="font-serif text-[32px]">₹299</span>
+        <span className="ml-1 text-[13px] text-ink-500">/ month</span>
+      </>
+    ),
+    business: (
+      <>
+        <span className="font-serif text-[32px]">₹1,499</span>
+        <span className="ml-1 text-[13px] text-ink-500">/ month</span>
+      </>
+    )
   },
   {
-    name: "Pro",
-    price: "₹299",
-    period: "/ month",
-    badge: "Most popular",
-    description: "Built for the freelancer or shopkeeper.",
-    features: [
-      "20 notices / month",
-      "Unlimited language switching",
-      "Reply letters & contracts as clean PDFs",
-      "Family vault with up to 4 members",
-      "WhatsApp uploads",
-      "₹99 / extra complex notice"
-    ],
-    cta: "Start 14-day Pro trial",
-    highlight: true
+    label: "Plain-language explanations",
+    free: "1 notice / month",
+    pro: "Unlimited",
+    business: "Unlimited, priority queue"
   },
   {
-    name: "Business",
-    price: "₹1,499",
-    period: "/ month",
-    description: "For MSMEs, brands and small teams.",
-    features: [
-      "Unlimited notices & contracts",
-      "Multi-user team workspace",
-      "GST · employment · vendor packs",
-      "Priority lawyer matching (~12 hrs)",
-      "Dedicated account manager",
-      "API & WhatsApp Business inbox"
-    ],
-    cta: "Talk to sales",
-    highlight: false
+    label: "Drafted replies",
+    free: "View only",
+    pro: "Unlimited",
+    business: "Unlimited + DOCX/PDF export"
+  },
+  {
+    label: "Languages",
+    free: "12 Indian + English",
+    pro: "12 Indian + English",
+    business: "12 Indian + English + custom dialect"
+  },
+  {
+    label: "Per-notice extras",
+    free: "₹99 each, after the first",
+    pro: "Included",
+    business: "Included"
+  },
+  {
+    label: "Verified local lawyer",
+    free: "Flat fee from ₹499",
+    pro: "Flat fee from ₹499 (10% off)",
+    business: "Flat fee from ₹499 (20% off)"
+  },
+  {
+    label: "Family / business vault",
+    free: "30-day history",
+    pro: "Lifetime, up to 4 members",
+    business: "Lifetime, up to 12 members"
+  },
+  {
+    label: "WhatsApp number",
+    free: "Shared",
+    pro: "Shared",
+    business: "Dedicated, with name + branding"
   }
 ];
 
 export function Pricing() {
   return (
-    <section id="pricing" className="container py-20 sm:py-24">
-      <div className="mx-auto max-w-2xl text-center">
-        <span className="eyebrow">Pricing</span>
-        <h2 className="section-heading mt-3 mx-auto">
-          One scary notice elsewhere costs ₹15,000.
-          <br className="hidden sm:block" />
-          <span className="text-brand-700">A year of LawSimple costs less.</span>
-        </h2>
-        <p className="section-lede mx-auto">
-          No hidden charges. Cancel anytime. Pay through UPI, cards, or
-          netbanking.
+    <section id="pricing" className="relative">
+      <div className="rule" />
+      <div className="container py-20 sm:py-24 lg:py-28">
+        <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-6">
+            <p className="small-caps">Chapter 05 · Pricing</p>
+            <h2 className="mt-4 font-serif text-[40px] font-medium leading-[1.04] tracking-tightest text-ink-900 sm:text-[52px]">
+              Honest prices,
+              <br />
+              <span className="italic text-seal-500">printed clearly.</span>
+            </h2>
+          </div>
+          <div className="lg:col-span-6">
+            <p className="max-w-[52ch] text-[17px] leading-[1.6] text-ink-700">
+              No "starts at" tricks, no annual lock-in, no "Most popular"
+              stickers. Pay monthly, cancel in one tap. Your vault stays
+              readable on the free plan even if you stop paying.
+            </p>
+          </div>
+        </div>
+
+        {/* Table */}
+        <div className="mt-12 overflow-x-auto">
+          <table className="min-w-[760px] w-full border-collapse text-left">
+            <thead>
+              <tr className="border-b border-ink-900/20">
+                <th className="py-5 pr-6 align-bottom font-normal">
+                  <p className="small-caps">Plan</p>
+                </th>
+                <th className="py-5 px-6 align-bottom font-normal">
+                  <p className="small-caps">Free</p>
+                  <p className="mt-2 font-serif text-[20px] font-medium text-ink-900">
+                    Free
+                  </p>
+                  <p className="mt-1 text-[12.5px] italic text-ink-500">
+                    Try us with one notice
+                  </p>
+                </th>
+                <th className="py-5 px-6 align-bottom font-normal bg-paper-100">
+                  <p className="small-caps text-seal-500">Pro</p>
+                  <p className="mt-2 font-serif text-[20px] font-medium text-ink-900">
+                    For a household / one shop
+                  </p>
+                  <p className="mt-1 text-[12.5px] italic text-ink-500">
+                    What most people pick
+                  </p>
+                </th>
+                <th className="py-5 px-6 align-bottom font-normal">
+                  <p className="small-caps">Business</p>
+                  <p className="mt-2 font-serif text-[20px] font-medium text-ink-900">
+                    For a small firm
+                  </p>
+                  <p className="mt-1 text-[12.5px] italic text-ink-500">
+                    Up to 12 employees / properties
+                  </p>
+                </th>
+              </tr>
+            </thead>
+            <tbody className="text-[15px] text-ink-800">
+              {ROWS.map((row, i) => (
+                <tr
+                  key={row.label}
+                  className={i !== ROWS.length - 1 ? "border-b border-ink-900/10" : ""}
+                >
+                  <th
+                    scope="row"
+                    className="py-4 pr-6 align-top font-normal text-ink-500"
+                  >
+                    {row.label}
+                  </th>
+                  <td className="py-4 px-6 align-top">{row.free}</td>
+                  <td className="py-4 px-6 align-top bg-paper-100">{row.pro}</td>
+                  <td className="py-4 px-6 align-top">{row.business}</td>
+                </tr>
+              ))}
+              <tr>
+                <td className="py-6 pr-6"></td>
+                <td className="py-6 px-6">
+                  <a href="#waitlist" className="btn-quiet">
+                    Start free
+                  </a>
+                </td>
+                <td className="py-6 px-6 bg-paper-100">
+                  <a href="#waitlist" className="btn-ink !rounded-none">
+                    Pick Pro
+                  </a>
+                </td>
+                <td className="py-6 px-6">
+                  <a href="#waitlist" className="btn-quiet">
+                    Talk to us
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        {/* Security & DPDP footnote — replaces the old 4-card Security section */}
+        <p className="mt-10 max-w-[78ch] text-[13.5px] leading-[1.6] text-ink-500">
+          <span className="text-ink-700">Where your documents live.</span>{" "}
+          Encrypted at rest with AES-256 in AWS Mumbai (ap-south-1). Never
+          shared, never used to train models. You can ask for full deletion
+          any time under the DPDP Act, 2023 — we process the request within
+          7 days and confirm in writing. Lawyers on our panel are
+          independently engaged by you, not by us, so privilege stays
+          between you and them.
         </p>
       </div>
-      <div className="mt-12 grid gap-5 lg:grid-cols-3">
-        {PLANS.map((p) => (
-          <div
-            key={p.name}
-            className={cn(
-              "relative flex flex-col rounded-3xl border bg-white p-7 shadow-soft",
-              p.highlight
-                ? "border-brand-700 ring-2 ring-brand-700/30 shadow-glow"
-                : "border-ink-200"
-            )}
-          >
-            {p.badge ? (
-              <span className="absolute -top-3 left-7 inline-flex items-center gap-1 rounded-full bg-accent-500 px-3 py-1 text-xs font-semibold text-white">
-                <Sparkles className="h-3 w-3" />
-                {p.badge}
-              </span>
-            ) : null}
-            <h3 className="text-lg font-semibold text-ink-950">{p.name}</h3>
-            <p className="mt-1 text-sm text-ink-600">{p.description}</p>
-            <div className="mt-5 flex items-baseline gap-1">
-              <span className="text-4xl font-semibold text-ink-950">
-                {p.price}
-              </span>
-              <span className="text-sm text-ink-500">{p.period}</span>
-            </div>
-            <ul className="mt-6 space-y-3 text-sm text-ink-700">
-              {p.features.map((f) => (
-                <li key={f} className="flex items-start gap-2">
-                  <Check
-                    className={cn(
-                      "mt-0.5 h-4 w-4 shrink-0",
-                      p.highlight ? "text-brand-700" : "text-brand-600"
-                    )}
-                  />
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
-            <a
-              href="#waitlist"
-              className={cn(
-                "mt-8 w-full text-center",
-                p.highlight ? "btn-primary" : "btn-secondary"
-              )}
-            >
-              {p.cta}
-            </a>
-          </div>
-        ))}
-      </div>
-      <p className="mt-8 text-center text-xs text-ink-500">
-        Lawyer consultations (when needed) start at ₹499 — fixed-fee, never a
-        surprise bill. LawSimple takes a small platform commission; you pay the
-        lawyer directly.
-      </p>
     </section>
   );
 }

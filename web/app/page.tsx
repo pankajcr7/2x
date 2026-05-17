@@ -1,14 +1,10 @@
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
-import { TrustBar } from "./components/TrustBar";
-import { Problem } from "./components/Problem";
-import { HowItWorks } from "./components/HowItWorks";
-import { Features } from "./components/Features";
-import { Languages } from "./components/Languages";
-import { UseCases } from "./components/UseCases";
+import { Flow } from "./components/Flow";
+import { SameSentence } from "./components/SameSentence";
+import { Stories } from "./components/Stories";
+import { Coverage } from "./components/Coverage";
 import { Pricing } from "./components/Pricing";
-import { Testimonials } from "./components/Testimonials";
-import { Security } from "./components/Security";
 import { FAQ } from "./components/FAQ";
 import { CTA } from "./components/CTA";
 import { Footer } from "./components/Footer";
@@ -17,17 +13,13 @@ export default function HomePage() {
   return (
     <>
       <Header />
-      <main>
+      <main className="relative z-10">
         <Hero />
-        <TrustBar />
-        <Problem />
-        <HowItWorks />
-        <Features />
-        <Languages />
-        <UseCases />
+        <Flow />
+        <SameSentence />
+        <Stories />
+        <Coverage />
         <Pricing />
-        <Testimonials />
-        <Security />
         <FAQ />
         <CTA />
       </main>

@@ -2,13 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, X, Globe2 } from "lucide-react";
-import { Logo } from "./Logo";
 
 const NAV = [
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#features", label: "Features" },
-  { href: "#languages", label: "Languages" },
+  { href: "#flow", label: "How it works" },
+  { href: "#stories", label: "Stories" },
   { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" }
 ];
@@ -17,54 +14,69 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink-200/60 bg-white/75 backdrop-blur-md">
-      <div className="container flex h-16 items-center justify-between">
-        <Link href="/" aria-label="LawSimple AI home">
-          <Logo />
+    <header className="relative z-30 border-b border-ink-900/12">
+      <div className="container flex h-[64px] items-center justify-between">
+        <Link
+          href="/"
+          aria-label="LawSimple home"
+          className="group inline-flex items-baseline gap-2"
+        >
+          <span className="font-serif text-[22px] font-semibold tracking-tightest text-ink-900">
+            LawSimple
+          </span>
+          <span className="text-[11px] font-medium uppercase tracking-[0.28em] text-seal-500">
+            Beta
+          </span>
         </Link>
-        <nav className="hidden items-center gap-1 md:flex">
+
+        <nav className="hidden items-center gap-7 md:flex">
           {NAV.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="rounded-full px-3 py-2 text-sm font-medium text-ink-700 transition hover:bg-ink-100 hover:text-ink-950"
+              className="text-[13.5px] font-medium text-ink-700 transition hover:text-ink-900"
             >
               {item.label}
             </a>
           ))}
         </nav>
-        <div className="hidden items-center gap-2 md:flex">
-          <button
-            type="button"
-            className="btn-ghost"
-            aria-label="Change language"
+
+        <div className="hidden items-center gap-5 md:flex">
+          <a
+            href="#waitlist"
+            className="text-[13.5px] font-medium text-ink-700 hover:text-ink-900"
           >
-            <Globe2 className="h-4 w-4" />
-            EN / हिं
-          </button>
-          <a href="#waitlist" className="btn-primary">
-            Get started free
+            Sign in
+          </a>
+          <a href="#waitlist" className="btn-ink !py-2 !px-4 !rounded-none">
+            Forward me a sample
           </a>
         </div>
+
         <button
           type="button"
-          className="md:hidden inline-flex items-center justify-center rounded-full p-2 text-ink-700 hover:bg-ink-100"
+          className="md:hidden inline-flex h-9 w-9 items-center justify-center text-ink-800"
           onClick={() => setOpen((s) => !s)}
           aria-label="Toggle navigation"
           aria-expanded={open}
         >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          <span className="block space-y-[5px]">
+            <span className="block h-px w-5 bg-ink-900" />
+            <span className="block h-px w-5 bg-ink-900" />
+            <span className="block h-px w-5 bg-ink-900" />
+          </span>
         </button>
       </div>
+
       {open ? (
-        <div className="md:hidden border-t border-ink-200 bg-white">
+        <div className="md:hidden border-t border-ink-900/10 bg-paper-100">
           <div className="container flex flex-col gap-1 py-3">
             {NAV.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-ink-700 hover:bg-ink-100"
+                className="px-1 py-2 text-[15px] font-medium text-ink-800"
               >
                 {item.label}
               </a>
@@ -72,9 +84,9 @@ export function Header() {
             <a
               href="#waitlist"
               onClick={() => setOpen(false)}
-              className="btn-primary mt-2 w-full"
+              className="btn-ink mt-2 w-full !rounded-none"
             >
-              Get started free
+              Forward me a sample
             </a>
           </div>
         </div>
