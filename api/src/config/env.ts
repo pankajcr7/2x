@@ -20,11 +20,20 @@ const envSchema = z.object({
 
   MONGODB_URI: z.string().min(1, "MONGODB_URI is required"),
 
-  // Optional in this PR — required by later PRs
-  JWT_ACCESS_SECRET: z.string().optional(),
-  JWT_REFRESH_SECRET: z.string().optional(),
+  JWT_ACCESS_SECRET: z
+    .string()
+    .min(8)
+    .default("dev-access-secret-change-me"),
+  JWT_REFRESH_SECRET: z
+    .string()
+    .min(8)
+    .default("dev-refresh-secret-change-me"),
   JWT_ACCESS_TTL: z.string().default("15m"),
   JWT_REFRESH_TTL: z.string().default("30d"),
+  OTP_DEV_MODE: z
+    .enum(["true", "false"])
+    .default("true")
+    .transform((s) => s === "true"),
 
   MSG91_AUTH_KEY: z.string().optional(),
   MSG91_SENDER_ID: z.string().optional(),

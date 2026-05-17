@@ -42,15 +42,18 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-5 md:flex">
-          <a
-            href="#waitlist"
+          <Link
+            href="/login"
             className="text-[13.5px] font-medium text-ink-700 hover:text-ink-900"
           >
             Sign in
-          </a>
-          <a href="#waitlist" className="btn-ink !py-2 !px-4 !rounded-none">
-            Forward me a sample
-          </a>
+          </Link>
+          <Link
+            href="/register"
+            className="btn-ink !py-2 !px-4 !rounded-none"
+          >
+            Create your vault
+          </Link>
         </div>
 
         <button
@@ -81,13 +84,22 @@ export function Header() {
                 {item.label}
               </a>
             ))}
-            <a
-              href="#waitlist"
-              onClick={() => setOpen(false)}
-              className="btn-ink mt-2 w-full !rounded-none"
-            >
-              Forward me a sample
-            </a>
+            <div className="mt-2 flex flex-col gap-2">
+              <Link
+                href="/login"
+                onClick={() => setOpen(false)}
+                className="text-[15px] font-medium text-ink-800"
+              >
+                Sign in
+              </Link>
+              <Link
+                href="/register"
+                onClick={() => setOpen(false)}
+                className="btn-ink w-full !rounded-none"
+              >
+                Create your vault
+              </Link>
+            </div>
           </div>
         </div>
       ) : null}
