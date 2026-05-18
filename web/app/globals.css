@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: 244 236 216;     /* paper-200 */
+  --paper-deep: 236 223 191; /* paper-300 */
+  --ink: 19 16 10;           /* ink-900 */
+  --ink-mid: 64 56 40;       /* ink-600 */
+  --seal: 176 64 37;         /* seal-500 */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  font-feature-settings: "ss01", "ss02", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Subtle paper grain — a single SVG noise tile, very low opacity */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: multiply;
+}
+
+@layer base {
+  :where(h1, h2, h3, h4) {
+    @apply font-serif text-ink-900;
+    font-feature-settings: "ss01", "ss02";
+    letter-spacing: -0.025em;
+  }
+  :where(.devanagari, [lang="hi"], [lang="mr"], [lang="sa"], [lang="ne"]) {
+    font-family: var(--font-noto-serif-devanagari), "Noto Serif Devanagari", serif;
+  }
+  ::selection {
+    background: rgba(176, 64, 37, 0.22);
+  }
+}
+
+@layer components {
+  .btn-ink {
+    @apply inline-flex items-center justify-center gap-2 bg-ink-900 px-5 py-3 text-sm font-medium text-paper-100 transition hover:bg-ink-800 active:translate-y-px focus:outline-none focus:ring-2 focus:ring-ink-700 focus:ring-offset-2 focus:ring-offset-paper-200;
+  }
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-1 border-b border-ink-900 text-sm font-medium text-ink-900 transition hover:text-seal-600 hover:border-seal-600;
+  }
+  .rule {
+    @apply h-px w-full bg-ink-900/15;
+  }
+  .small-caps {
+    @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-ink-500;
+  }
+  .marginalia {
+    @apply font-serif italic text-seal-500;
+  }
+  .seal-underline {
+    background-image: linear-gradient(transparent 62%, rgba(176, 64, 37, 0.28) 62%, rgba(176, 64, 37, 0.28) 92%, transparent 92%);
+    background-repeat: no-repeat;
+  }
+  .scribble {
+    /* Hand-drawn red oval overlay using inline svg */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 80' preserveAspectRatio='none'><path d='M10,40 C10,12 60,8 100,8 C160,8 198,22 192,42 C188,62 130,74 90,72 C40,70 14,62 12,46' fill='none' stroke='%23b04025' stroke-width='2.4' stroke-linecap='round' stroke-dasharray='1 0' opacity='0.88'/></svg>");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+  }
+}
+
+/* Used by the hero notice card — make it feel like a physical letter */
+.paper-letter {
+  background:
+    linear-gradient(rgba(0,0,0,0.02), rgba(0,0,0,0)) ,
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      rgba(19,16,10,0.06) 31px,
+      rgba(19,16,10,0.06) 32px
+    ),
+    #fbf6e9;
+  box-shadow:
+    0 1px 0 rgba(19,16,10,0.04),
+    0 18px 30px -22px rgba(19,16,10,0.32),
+    0 2px 0 rgba(19,16,10,0.04);
+}
